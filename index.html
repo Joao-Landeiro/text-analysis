@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Writing Style Analyzer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="app-header">
+    <h1>Writing Style Analyzer</h1>
+    <p class="subtitle">Compare writing style metrics between two samples — deterministic, local, rule-based analysis. No AI, no server.</p>
+  </header>
+
+  <main>
+    <!-- ───────── Input Area ───────── -->
+    <section class="input-area" aria-label="Text input">
+      <div class="sample-input">
+        <label for="sampleA">Sample A</label>
+        <span class="helper-text">Paste earlier writing sample</span>
+        <textarea id="sampleA" placeholder="Paste your earlier writing sample here…" rows="10"></textarea>
+        <span class="char-count" id="charCountA">0 characters</span>
+      </div>
+      <div class="sample-input">
+        <label for="sampleB">Sample B</label>
+        <span class="helper-text">Paste later writing sample</span>
+        <textarea id="sampleB" placeholder="Paste your later writing sample here…" rows="10"></textarea>
+        <span class="char-count" id="charCountB">0 characters</span>
+      </div>
+    </section>
+
+    <!-- ───────── Controls ───────── -->
+    <section class="controls" aria-label="Actions">
+      <button id="btnAnalyze" class="btn btn-primary">Analyze</button>
+      <button id="btnClear" class="btn btn-secondary">Clear</button>
+      <button id="btnLoadExample" class="btn btn-tertiary">Load Example</button>
+    </section>
+
+    <!-- ───────── Results Area ───────── -->
+    <section id="resultsArea" class="results-area hidden" aria-live="polite" aria-label="Analysis results">
+
+      <h2 class="results-heading">Analysis Results</h2>
+
+      <!-- Aggregate Score Cards -->
+      <div id="summaryCards" class="summary-cards"></div>
+
+      <!-- Metric Comparison Table -->
+      <div class="table-wrapper">
+        <table id="metricTable" class="metric-table">
+          <thead>
+            <tr>
+              <th scope="col">Metric</th>
+              <th scope="col">Sample A</th>
+              <th scope="col">Sample B</th>
+              <th scope="col">Delta</th>
+              <th scope="col">Interpretation</th>
+            </tr>
+          </thead>
+          <tbody id="metricTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Score Explanations -->
+      <div id="scoreExplanations" class="score-explanations"></div>
+    </section>
+
+    <!-- ───────── Empty State ───────── -->
+    <section id="emptyState" class="empty-state" aria-label="Getting started">
+      <p>Paste text into both samples above and click <strong>Analyze</strong> to compare writing style metrics.</p>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>This tool measures surface-level writing characteristics (sentence length, word length, punctuation, structure). It does <strong>not</strong> evaluate meaning, quality, or authorship. All analysis runs locally in your browser.</p>
+  </footer>
+
+  <script src="js/constants.js"></script>
+  <script src="js/normalization.js"></script>
+  <script src="js/tokenization.js"></script>
+  <script src="js/metricsEngine.js"></script>
+  <script src="js/scoreEngine.js"></script>
+  <script src="js/comparisonEngine.js"></script>
+  <script src="js/uiRenderer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
